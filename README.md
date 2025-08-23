@@ -1,17 +1,52 @@
 # mini_project
-There is a Mini project with README and Screenshots\.
+tasks = []
 
+def show_menu():
+    print("\n==== TO-DO LIST MENU ====")
+    print("1. View Tasks")
+    print("2. Add Task")
+    print("3. Remove Task")
+    print("4. Exit")
 
-Gym Management: 
-There is Some Functionalities:
-1. Equipements
-2. Trainer
-3. Customers
-4. Offline Facilities
-5. And more
+def view_tasks():
+    if len(tasks) == 0:
+        print("\nNo tasks yet!")
+    else:
+        print("\nYour Tasks:")
+        for i, task in enumerate(tasks, 1):
+            print(f"{i}. {task}")
 
-![download (4)](https://github.com/user-attachments/assets/1442edd0-838e-49c5-8d93-d124b92ad90d)
+def add_task():
+    task = input("Enter a new task: ")
+    tasks.append(task)
+    print("Task added successfully!")
 
+def remove_task():
+    view_tasks()
+    try:
+        choice = int(input("Enter task number to remove: "))
+        if 1 <= choice <= len(tasks):
+            removed = tasks.pop(choice - 1)
+            print(f"Removed task: {removed}")
+        else:
+            print("Invalid task number.")
+    except ValueError:
+        print("Please enter a valid number.")
 
+while True:
+    show_menu()
+    choice = input("Choose an option (1-4): ")
 
-![download](https://github.com/user-attachments/assets/2058e1bd-fdea-407a-acf1-1eac8ade8d85)
+    if choice == "1":
+        view_tasks()
+    elif choice == "2":
+        add_task()
+    elif choice == "3":
+        remove_task()
+    elif choice == "4":
+        print("Goodbye 👋")
+        break
+    else:
+        print("Invalid option! Please choose 1-4.")
+
+  <img width="1895" height="951" alt="Screenshot 2025-08-23 095242" src="https://github.com/user-attachments/assets/7933559a-8683-45a6-8164-0e3ee3272087" />
